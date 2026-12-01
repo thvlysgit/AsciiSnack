@@ -5,7 +5,7 @@ const express = require('express');
 const hbs = require('hbs');
 const { euros } = require('./utils/format');
 
-const app = express();            // <- c'est cette ligne qui manquait : elle crée "app"
+const app = express();
 const PORT = 3000;
 
 // Handlebars

@@ -17,7 +17,10 @@ const router = express.Router();
 
 // Un produit actif par id (les produits archivés sont considérés comme absents)
 function trouverProduit(id) {
-    return db.prepare('SELECT * FROM produits WHERE id_produit = ? AND actif = 1').get(id);
+    return db.prepare(`SELECT * 
+                       FROM produits 
+                       WHERE id_produit = ? AND actif = 1
+    `).get(id);
 }
 
 function categoriesDuProduit(id) {
@@ -186,8 +189,6 @@ router.post('/:id/modifier', (req, res) => {
         action: `/admin/produits/${produit.id_produit}/modifier`,
         valeurs,
     };
-
-    if (erreurs.length) return afficherFormulaire(res, { ...formulaire, erreurs, statut: 400 });
 
     try {
         db.transaction(() => {
