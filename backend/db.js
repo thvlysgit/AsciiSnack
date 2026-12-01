@@ -1,7 +1,8 @@
 // db.js : ouvre la base SQLite et crée les tables si elles n'existent pas.
 const Database = require('better-sqlite3');
 
-const db = new Database(process.env.DB_PATH || 'snack.db');
+const path = require('path');
+const db = new Database(process.env.DB_PATH || path.join(__dirname, 'snack.db'));
 db.pragma('foreign_keys = ON'); // sans ça, SQLite ignore les clés étrangères
 
 db.exec(`
@@ -16,7 +17,8 @@ db.exec(`
     prix_classique INTEGER NOT NULL CHECK (prix_classique >= 0),  -- centimes
     prix_adherent  INTEGER NOT NULL CHECK (prix_adherent >= 0),   -- centimes
     quantite_stock INTEGER NOT NULL DEFAULT 0 CHECK (quantite_stock >= 0),
-    est_favori INTEGER NOT NULL DEFAULT 0 CHECK (est_favori IN (0, 1))
+    est_favori INTEGER NOT NULL DEFAULT 0 CHECK (est_favori IN (0, 1)),
+    actif INTEGER NOT NULL DEFAULT 1 CHECK (actif IN (0, 1))
   );
   CREATE TABLE IF NOT EXISTS produits_categories (
     id_produit INTEGER NOT NULL REFERENCES produits(id_produit) ON DELETE CASCADE,

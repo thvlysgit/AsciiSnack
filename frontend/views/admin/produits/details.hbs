@@ -1,0 +1,35 @@
+<p><a href="/admin/produits">← Retour à la liste</a></p>
+
+<h1>{{produit.nom}} {{#if produit.est_favori}}★{{/if}}</h1>
+
+<p>{{#if produit.description}}{{produit.description}}{{else}}Pas de description.{{/if}}</p>
+
+<dl>
+  <dt>Catégories</dt>
+  <dd>
+    {{#if categories.length}}
+      {{#each categories}}{{nom}}{{#unless @last}}, {{/unless}}{{/each}}
+    {{else}}
+      Aucune
+    {{/if}}
+  </dd>
+
+  <dt>Prix classique</dt>
+  <dd>{{euros produit.prix_classique}}</dd>
+
+  <dt>Prix adhérent</dt>
+  <dd>{{euros produit.prix_adherent}}</dd>
+
+  <dt>Stock disponible</dt>
+  <dd>{{produit.quantite_stock}}</dd>
+
+  <dt>Déjà vendus (achats validés)</dt>
+  <dd>{{vendus}}</dd>
+</dl>
+
+<p><a href="/admin/produits/{{produit.id_produit}}/modifier">Modifier</a></p>
+
+<form method="POST" action="/admin/produits/{{produit.id_produit}}/supprimer"
+      onsubmit="return confirm('Retirer ce produit du catalogue ?');">
+  <button type="submit">Supprimer</button>
+</form>

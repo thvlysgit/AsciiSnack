@@ -1,0 +1,53 @@
+<p><a href="/admin/produits">← Retour à la liste</a></p>
+
+<h1>{{titre}}</h1>
+
+{{#if erreurs.length}}
+  <ul class="erreurs">
+    {{#each erreurs}}
+      <li>{{this}}</li>
+    {{/each}}
+  </ul>
+{{/if}}
+
+<form method="POST" action="{{action}}">
+  <p>
+    <label for="nom">Nom</label><br>
+    <input type="text" id="nom" name="nom" value="{{valeurs.nom}}" required>
+  </p>
+
+  <p>
+    <label for="description">Description</label><br>
+    <textarea id="description" name="description" rows="3">{{valeurs.description}}</textarea>
+  </p>
+
+  <p>
+    <label for="prix_classique">Prix classique (€)</label><br>
+    <input type="text" id="prix_classique" name="prix_classique" inputmode="decimal"
+           value="{{valeurs.prix_classique}}" placeholder="1,50" required>
+  </p>
+
+  <p>
+    <label for="prix_adherent">Prix adhérent (€)</label><br>
+    <input type="text" id="prix_adherent" name="prix_adherent" inputmode="decimal"
+           value="{{valeurs.prix_adherent}}" placeholder="1,20" required>
+  </p>
+
+  <p>
+    <label for="quantite_stock">Stock</label><br>
+    <input type="number" id="quantite_stock" name="quantite_stock" min="0" step="1"
+           value="{{valeurs.quantite_stock}}" required>
+  </p>
+
+  <fieldset>
+    <legend>Catégories</legend>
+    {{#each toutesCategories}}
+      <label>
+        <input type="checkbox" name="categories" value="{{id_categorie}}" {{#if cochee}}checked{{/if}}>
+        {{nom}}
+      </label><br>
+    {{/each}}
+  </fieldset>
+
+  <p><button type="submit">Enregistrer</button></p>
+</form>

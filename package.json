@@ -15,10 +15,13 @@
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node backend/index.js",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "seed": "node backend/seed.js"
   },
   "dependencies": {
     "better-sqlite3": "^13.2.0",
-    "express": "^5.3.0"
+    "express": "^5.3.0",
+    "hbs": "^4.4.0"
   }
 }

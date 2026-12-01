@@ -13,6 +13,8 @@ La page d'accueil met en avant des produits sous forme de carrousel, et les opé
 - Frontend : HTML/CSS/JavaScript
 - Base de données : SQLite
 - Principales librairies :
+    - `express` : serveur web et routage
+    - `better-sqlite3` : accès à la base SQLite
 
 ## Prérequis
 
@@ -23,7 +25,7 @@ Ce qu'il faut installer sur la machine, avec les versions (ex : Node.js 22, Pyth
 Les commandes exactes, dans l'ordre, à exécuter depuis un clone vierge du dépôt :
 
 ```bash
-git clone <url-du-depot>
+git clone <https://github.com/thvlysgit/AsciiSnack.git>
 cd <dossier>
 # installation des dépendances
 # création de la base de données / migrations / seed
