@@ -13,9 +13,7 @@ app.set('view engine', 'hbs');
 app.set('views', path.join(__dirname, '../frontend/views'));
 hbs.registerHelper('euros', euros);   // pour écrire {{euros prix}} dans les vues
 
-// Les partials (navbar, footer...) ne sont enregistrés que si le dossier existe
 const dossierPartials = path.join(__dirname, '../frontend/views/partials');
-if (fs.existsSync(dossierPartials)) hbs.registerPartials(dossierPartials);
 
 // Fichiers statiques (CSS, images...) et lecture des formulaires
 app.use(express.static(path.join(__dirname, '../public')));
